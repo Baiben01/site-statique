@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klivio | Accueil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main" class="skip-link">Aller au contenu principal</a>
+    <!-- Définition des étoiles (une seule fois, réutilisées avec <use>) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="star" viewBox="0 0 21 20">
+            <path d="M9.56003 0.313909C9.7666 -0.104636 10.3634 -0.104636 10.57 0.313909L13.244 5.73203C13.326 5.89824 13.4846 6.01344 13.668 6.04009L19.6473 6.90893C20.1092 6.97604 20.2936 7.54367 19.9594 7.86946L15.6327 12.0869C15.5 12.2163 15.4394 12.4026 15.4708 12.5853L16.4921 18.5404C16.571 19.0004 16.0882 19.3513 15.6751 19.1341L10.3271 16.3224C10.163 16.2362 9.96702 16.2362 9.80297 16.3224L4.45496 19.1341C4.04183 19.3513 3.55898 19.0004 3.63788 18.5404L4.65926 12.5853C4.69059 12.4026 4.63003 12.2163 4.4973 12.0869L0.170675 7.86946C-0.163554 7.54367 0.0208777 6.97604 0.48277 6.90893L6.46203 6.04009C6.64544 6.01344 6.804 5.89824 6.88603 5.73203L9.56003 0.313909Z"/>
+        </symbol>
+
+        <!-- 5 étoiles pleines -->
+        <symbol id="stars-5" viewBox="0 0 117 20">
+            <use href="#star" x="0"  width="21" height="20" fill="#FFC700"/>
+            <use href="#star" x="24" width="21" height="20" fill="#FFC700"/>
+            <use href="#star" x="48" width="21" height="20" fill="#FFC700"/>
+            <use href="#star" x="72" width="21" height="20" fill="#FFC700"/>
+            <use href="#star" x="96" width="21" height="20" fill="#FFC700"/>
+        </symbol>
+
+        <!-- 4 étoiles pleines + 1 grisée -->
+        <symbol id="stars-4" viewBox="0 0 117 20">
+            <use href="#star" x="0"  width="21" height="20" fill="#FFC700"/>
+            <use href="#star" x="24" width="21" height="20" fill="#FFC700"/>
+            <use href="#star" x="48" width="21" height="20" fill="#FFC700"/>
+            <use href="#star" x="72" width="21" height="20" fill="#FFC700"/>
+            <use href="#star" x="96" width="21" height="20" fill="#FFC700" fill-opacity="0.3"/>
+        </symbol>
+    </svg>
+
+    <header class="site-header">
+
+        <a href="index.html" class="logo">
+            <img src="./images/logo.png" alt="Klivio, retour à l'accueil">
+        </a>
+
+        <nav class="nav-from" aria-label="Navigation principale">
+            <a href="#formations-populaires">Les formations</a>
+        </nav>
+
+        <search>
+
+            <form action="#" method="get" class="search-form">
+                <input
+                    type="search"
+                    name="q"
+                    placeholder="Rechercher"
+                    aria-label="Rechercher une formation"
+                    required>
+
+                <button type="submit" aria-label="Rechercher">
+                    <svg width="23" height="24" viewBox="0 0 23 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M15.5571 17.04L18.7492 20.4M17.7198 11.44C17.7198 15.7699 14.4938 19.28 10.5143 19.28C6.53475 19.28 3.30872 15.7699 3.30872 11.44C3.30872 7.11009 6.53475 3.60001 10.5143 3.60001C14.4938 3.60001 17.7198 7.11009 17.7198 11.44Z" stroke-width="2" stroke-linecap="round" stroke="white"/></svg>
+                </button>
+
+            </form>
+
+        </search>
+
+        <div class="header-actions">
+
+            <a href="#" class="btn btn-login">Connexion</a>
+            <a href="#" class="btn btn-signup">Inscription</a>
+
+        </div>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" hidden>
+        <label for="menu-toggle" class="burger-btn" aria-label="Ouvrir ou fermer le menu">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </label>
+
+        <label for="menu-toggle" class="mobile-backdrop" aria-hidden="true"></label>
+
+        <aside class="mobile-drawer" aria-label="Menu mobile">
+            <label for="menu-toggle" class="drawer-close" aria-label="Fermer le menu">&times;</label>
+            <nav class="drawer-nav" aria-label="Navigation mobile">
+                <a href="#formations-populaires">Les formations</a>
+            </nav>
+            <div class="drawer-actions">
+                <a href="#" class="btn btn-login">Connexion</a>
+                <a href="#" class="btn btn-signup">Inscription</a>
+            </div>
+        </aside>
+    </header>
+
+    <main id="main">
+        <section class="hero">
+
+            <h1>Klivio, l'allié de votre progression</h1>
+            <p>Les meilleures formations sur le développement personnel</p>
+            <a href="#avantages" class="btn btn-light">En savoir plus</a>
+
+        </section>
+
+        <section class="courses" id="formations-populaires" aria-labelledby="formation-populaires">
+
+            <h2>Les formations populaires</h2>
+            <div class="courses-list">
+
+                <article class="card">
+
+                    <img src="./images/img-course.png" alt="future image illustration">
+                    <p class="card-price">15,99 € <s>60 €</s></p>
+                    <h3>Parler en public</h3>
+                    <p class="card-author">Sonia Lefèvre | Coach prise de parole</p>
+                    <svg class="rating" width="117" height="20" viewBox="0 0 117 20" role="img" aria-label="Note : 5 sur 5"><use href="#stars-5"/></svg>
+                    <p class="card-description">Gagnez en aisance et captez votre auditoire</p>
+
+                </article>
+
+                <article class="card">
+
+                    <img src="./images/img-course.png" alt="future image illustration">
+                    <p class="card-price">15,99 € <s>60 €</s></p>
+                    <h3>Gérer le stress</h3>
+                    <p class="card-author">Lucie Garnier | Formatrice</p>
+                    <svg class="rating" width="117" height="20" viewBox="0 0 117 20" role="img" aria-label="Note : 4 sur 5"><use href="#stars-4"/></svg>
+                    <p class="card-description">Apprenez à rester serein face aux défis</p>
+
+                </article>
+
+                <article class="card">
+
+                    <img src="./images/img-course.png" alt="future image illustration">
+                    <p class="card-price">15,99 € <s>60 €</s></p>
+                    <h3>Travailler en équipe</h3>
+                    <p class="card-author">David Moreau | Expert</p>
+                    <svg class="rating" width="117" height="20" viewBox="0 0 117 20" role="img" aria-label="Note : 5 sur 5"><use href="#stars-5"/></svg>
+                    <p class="card-description">Collaborez efficacement, même à distance</p>
+
+                </article>
+
+                <article class="card">
+
+                    <img src="./images/img-course.png" alt="future image illustration">
+                    <p class="card-price">15,99 € <s>60 €</s></p>
+                    <h3>Gérer son temps</h3>
+                    <p class="card-author">Claire Dumas | Coach organisation</p>
+                    <svg class="rating" width="117" height="20" viewBox="0 0 117 20" role="img" aria-label="Note : 4 sur 5"><use href="#stars-4"/></svg>
+                    <p class="card-description">Optimisez vos journées et gagnez en efficacité</p>
+
+                </article>
+            </div>
+            <a href="#" class="btn btn-dark">Voir plus de formations</a>
+        </section>
+
+        <section class="courses courses-recent">
+
+            <h2>Les formations récentes</h2>
+
+            <div class="courses-list">
+
+                <article class="card">
+
+                    <img src="./images/img-course.png" alt="future image illustration">
+                    <p class="card-price">15,99 € <s>60 €</s></p>
+                    <h3>Mieux communiquer</h3>
+                    <p class="card-author">Julien Martel | Coach en comm.</p>
+                    <svg class="rating" width="117" height="20" viewBox="0 0 117 20" role="img" aria-label="Note : 5 sur 5"><use href="#stars-5"/></svg>
+                    <p class="card-description">Améliorez vos échanges et votre impact relationnel</p>
+
+                </article>
+
+                <article class="card">
+
+                    <img src="./images/img-course.png" alt="future image illustration">
+                    <p class="card-price">15,99 € <s>60 €</s></p>
+                    <h3>Maîtriser ses émotions</h3>
+                    <p class="card-author">Amel Benali | Psy. du travail</p>
+                    <svg class="rating" width="117" height="20" viewBox="0 0 117 20" role="img" aria-label="Note : 5 sur 5"><use href="#stars-5"/></svg>
+                    <p class="card-description">Développez calme et intelligence émotionnelle</p>
+
+                </article>
+
+                <article class="card">
+
+                    <img src="./images/img-course.png" alt="future image illustration">
+                    <p class="card-price">15,99 € <s>60 €</s></p>
+                    <h3>Résoudre les problèmes</h3>
+                    <p class="card-author">Thomas Rivière | Expert</p>
+                    <svg class="rating" width="117" height="20" viewBox="0 0 117 20" role="img" aria-label="Note : 4 sur 5"><use href="#stars-4"/></svg>
+                    <p class="card-description">Analysez, décidez et trouvez des solutions durables</p>
+
+                </article>
+
+                <article class="card">
+
+                    <img src="./images/img-course.png" alt="future image illustration">
+                    <p class="card-price">15,99 € <s>60 €</s></p>
+                    <h3>Leadership positif</h3>
+                    <p class="card-author">Marc Nguyen | Consultant</p>
+                    <svg class="rating" width="117" height="20" viewBox="0 0 117 20" role="img" aria-label="Note : 4 sur 5"><use href="#stars-4"/></svg>
+                    <p class="card-description">Inspirez, motivez et fédérez votre équipe</p>
+
+                </article>
+
+            </div>
+            <a href="#" class="btn btn-light">Voir plus de formations</a>
+
+        </section>
+
+        <section class="reviews">
+
+            <h2 id="title-reviews">Avis clients</h2>
+
+            <div class="reviews-list">
+
+                <article class="review">
+                    <img src="./images/juliette.png" alt="Photo de profil de Juliette">
+                    <h3>Juliette</h3>
+                    <svg class="rating" width="117" height="20" viewBox="0 0 117 20" role="img" aria-label="Note : 5 sur 5"><use href="#stars-5"/></svg>
+                    <p>J’ai trouvé le parcours très bien structuré : vidéos courtes, quizzes pertinents et projets pratiques qui m’ont permis d’appliquer immédiatement les notions. L’interface est claire et la progression est motivante, parfait pour se former en autonomie.</p>
+                </article>
+
+                <article class="review">
+
+                    <img src="./images/camille.png" alt="Photo de profil de Camille">
+                    <h3>Camille</h3>
+                    <svg class="rating" width="117" height="20" viewBox="0 0 117 20" role="img" aria-label="Note : 5 sur 5"><use href="#stars-5"/></svg>
+                    <p>Bon équilibre entre théorie et pratique. Les chapitres sont détaillés, et le support et les corrections automatiques ont vraiment aidé. Idéal pour démarrer et progresser rapidement.</p>
+
+                </article>
+            </div>
+        </section>
+
+        <section class="advantages" id="avantages">
+
+            <div class="advantages-content">
+                <h2>Les avantages Klivio</h2>
+
+                <ul class="icon-list">
+                    <li>
+                        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M21.225 19.3517L21.225 8.85073L10.5725 8.85088M21.225 8.85073L8.85058 21.2251" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#44DD8A"/>
+                        </svg>
+                        Suivi de sa progression
+                    </li>
+
+                    <li>
+                        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M15.6707 24.0539L16.5985 23.014C17.737 21.7381 19.7795 21.9039 20.6972 23.3468C21.5521 24.691 23.4093 24.9458 24.5946 23.8816L26.2764 22.3715M3.72363 24.3377L9.18111 23.2381C9.47083 23.1797 9.73685 23.037 9.94578 22.828L22.1629 10.6042C22.7486 10.0181 22.7482 9.06815 22.162 8.48258L19.574 5.89748C18.988 5.31215 18.0385 5.31254 17.453 5.89837L5.23459 18.1234C5.02607 18.3321 4.88369 18.5975 4.82526 18.8867L3.72363 24.3377Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#44DD8A"/>
+                        </svg>
+                        Exercices et QCM pour la mise en pratique
+                    </li>
+
+                    <li>
+                        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M5 19.0055L5 23.6156C5 24.3143 5.26339 24.9844 5.73223 25.4784C6.20107 25.9725 6.83696 26.25 7.5 26.25H22.5C23.163 26.25 23.7989 25.9725 24.2678 25.4784C24.7366 24.9844 25 24.3143 25 23.6156V19.0055M15.0014 3.75V18.6781M9.28711 12.9741L15.0014 18.6781L20.7157 12.9741" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#44DD8A"/>
+                        </svg>
+                        Possibilité de télécharger/imprimer les formations
+                    </li>
+
+                    <li>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M8.39708 8.43999L2.41783 9.30883C1.95594 9.37595 1.7715 9.94357 2.10573 10.2694L6.43236 14.4868C6.56509 14.6162 6.62565 14.8026 6.59432 14.9852L5.57294 20.9403C5.49404 21.4004 5.97689 21.7512 6.39002 21.534L11.738 18.7224C11.9021 18.6361 12.0981 18.6361 12.2621 18.7224L17.6101 21.534C18.0233 21.7512 18.5061 21.4004 18.4272 20.9403L17.4058 14.9852C17.3745 14.8026 17.4351 14.6162 17.5678 14.4868L21.8944 10.2694C22.2286 9.94357 22.0442 9.37595 21.5823 9.30883L15.6031 8.43999C15.4196 8.41334 15.2611 8.29814 15.1791 8.13194L12.5051 2.71381C12.2985 2.29527 11.7017 2.29527 11.4951 2.71381L8.82109 8.13194C8.73906 8.29814 8.5805 8.41334 8.39708 8.43999Z" stroke-width="2" stroke-linejoin="round" stroke="#44DD8A"/>
+                        </svg>
+                        Contenu qualitatif et vérifié
+                    </li>
+
+                    <li>
+                        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M24.3808 15C24.3808 21.2132 19.3427 26.25 13.1279 26.25C6.9131 26.25 1.875 21.2132 1.875 15C1.875 8.7868 6.9131 3.75 13.1279 3.75C17.2931 3.75 20.9297 6.01237 22.8754 9.375M21.2939 16.2346L24.1071 13.4221L26.9203 16.2346M17.3438 18.0677L13.125 16.6614V10.7812" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#44DD8A"/>
+                        </svg>
+                        Suivi en autonomie, 24h/24, 7j/7
+                    </li>
+
+                    <li>
+                        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M9.375 12.2932V12.1875M15 12.2932V12.1875M20.625 12.2932V12.1875M18.0571 20.3804L15 26.25L12.1875 20.3804H6.5625C5.0092 20.3804 3.75 19.1212 3.75 17.5679V6.5625C3.75 5.0092 5.0092 3.75 6.5625 3.75H23.4375C24.9908 3.75 26.25 5.0092 26.25 6.5625V17.5679C26.25 19.1212 24.9908 20.3804 23.4375 20.3804H18.0571Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#44DD8A"/>
+                        </svg>
+                        Espaces d’échanges dédiés pour poser ses questions sur les formations
+                    </li>
+                </ul>
+
+            </div>
+            <img src="./images/avantages.png" alt="Personne souriante devant son ordinateur">
+        </section>
+
+        <section class="advantages authors">
+
+            <img src="./images/become-author.png" alt="Personne en train de préparer une formation sur son bureau">
+
+            <div class="authors-content">
+
+                <h2>Créez vos formations <span>avec Klivio</span></h2>
+                <ul class="icon-list">
+                    <li>
+                        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M9.74016 24.6274C9.21577 24.8007 8.93115 25.3663 9.10445 25.8907C9.27776 26.4151 9.84335 26.6997 10.3677 26.5264L10.0539 25.5769L9.74016 24.6274ZM17.3277 26.0577L17.2378 25.0617V25.0617L17.3277 26.0577ZM21.692 25.0962L22.1275 25.9963V25.9963L21.692 25.0962ZM25.8622 21.3351L25.0877 20.7024V20.7024L25.8622 21.3351ZM23.01 18.9817L23.7141 19.6919V19.6919L23.01 18.9817ZM21.0894 20.8859L21.7935 21.596V21.596L21.0894 20.8859ZM15.873 20.7308C15.3207 20.7308 14.873 21.1785 14.873 21.7308C14.873 22.2831 15.3207 22.7308 15.873 22.7308V21.7308V20.7308ZM25.4187 18.7453L24.8673 19.5795V19.5795L25.4187 18.7453ZM11.53 18.1144L11.9742 19.0104H11.9742L11.53 18.1144ZM16.7501 17.641L17.0111 16.6757H17.0111L16.7501 17.641ZM18.7886 18.1922L18.5276 19.1575H18.5276L18.7886 18.1922ZM19.4345 20.6036L18.7304 19.8934L18.7304 19.8934L19.4345 20.6036ZM17.5935 21.0206C17.2013 21.4095 17.1986 22.0426 17.5874 22.4348C17.9763 22.827 18.6094 22.8298 19.0016 22.4409L18.2976 21.7308L17.5935 21.0206ZM10.0539 25.5769L10.3677 26.5264C10.538 26.4701 10.8603 26.4399 11.3927 26.4775C11.9048 26.5137 12.5004 26.6024 13.1733 26.7072C14.4608 26.9077 16.0552 27.1767 17.4177 27.0536L17.3277 26.0577L17.2378 25.0617C16.1756 25.1577 14.8606 24.9459 13.481 24.731C12.8204 24.6282 12.143 24.5256 11.5338 24.4825C10.9449 24.4409 10.2972 24.4433 9.74016 24.6274L10.0539 25.5769ZM17.3277 26.0577L17.4177 27.0536C19.304 26.8833 20.1992 26.9293 22.1275 25.9963L21.692 25.0962L21.2565 24.196C19.7136 24.9425 19.198 24.8847 17.2378 25.0617L17.3277 26.0577ZM21.692 25.0962L22.1275 25.9963C23.8595 25.1584 25.5906 23.2481 26.6366 21.9677L25.8622 21.3351L25.0877 20.7024C24.032 21.9947 22.5461 23.572 21.2565 24.196L21.692 25.0962ZM23.01 18.9817L22.3059 18.2716L20.3854 20.1757L21.0894 20.8859L21.7935 21.596L23.7141 19.6919L23.01 18.9817ZM19.0321 21.7308V20.7308H15.873V21.7308V22.7308H19.0321V21.7308ZM21.0894 20.8859L20.3854 20.1757C20.0279 20.5301 19.5413 20.7308 19.0321 20.7308V21.7308V22.7308C20.0662 22.7308 21.0597 22.3236 21.7935 21.596L21.0894 20.8859ZM25.4187 18.7453L25.9701 17.911C24.8189 17.1501 23.2865 17.2994 22.3059 18.2716L23.01 18.9817L23.7141 19.6919C24.0204 19.3882 24.5043 19.3396 24.8673 19.5795L25.4187 18.7453ZM25.8622 21.3351L26.6366 21.9677C27.7115 20.6519 27.3067 18.7944 25.9701 17.911L25.4187 18.7453L24.8673 19.5795C25.3 19.8655 25.3511 20.38 25.0877 20.7024L25.8622 21.3351ZM4.71984 16.9231V17.9231H8.59919V16.9231V15.9231H4.71984V16.9231ZM9.56903 17.8846H8.56903V26.5385H9.56903H10.569V17.8846H9.56903ZM8.59919 27.5V26.5H4.71984V27.5V28.5H8.59919V27.5ZM3.75 26.5385H4.75V17.8846H3.75H2.75V26.5385H3.75ZM4.71984 27.5V26.5C4.72093 26.5 4.72467 26.5004 4.72905 26.5022C4.73279 26.5038 4.73574 26.5059 4.73812 26.5082C4.7405 26.5106 4.74349 26.5144 4.74601 26.5203C4.74883 26.5269 4.75 26.5338 4.75 26.5385H3.75H2.75C2.75 27.6299 3.64005 28.5 4.71984 28.5V27.5ZM9.56903 26.5385H8.56903C8.56903 26.5338 8.5702 26.5269 8.57302 26.5203C8.57554 26.5144 8.57852 26.5106 8.58091 26.5082C8.58329 26.5059 8.58624 26.5038 8.58998 26.5022C8.59436 26.5004 8.5981 26.5 8.59919 26.5V27.5V28.5C9.67898 28.5 10.569 27.6299 10.569 26.5385H9.56903ZM8.59919 16.9231V17.9231C8.5981 17.9231 8.59436 17.9227 8.58998 17.9208C8.58623 17.9193 8.58329 17.9172 8.58091 17.9148C8.57852 17.9125 8.57554 17.9087 8.57302 17.9027C8.5702 17.8961 8.56903 17.8893 8.56903 17.8846H9.56903H10.569C10.569 16.7932 9.67898 15.9231 8.59919 15.9231V16.9231ZM4.71984 16.9231V15.9231C3.64005 15.9231 2.75 16.7932 2.75 17.8846H3.75H4.75C4.75 17.8893 4.74883 17.8961 4.74601 17.9027C4.74349 17.9087 4.74051 17.9125 4.73812 17.9148C4.73574 17.9172 4.73279 17.9193 4.72905 17.9208C4.72467 17.9227 4.72093 17.9231 4.71984 17.9231V16.9231ZM10.0539 18.8462L10.4981 19.7421L11.9742 19.0104L11.53 18.1144L11.0859 17.2185L9.6098 17.9502L10.0539 18.8462ZM14.5661 17.4038V18.4038H14.9638V17.4038V16.4038H14.5661V17.4038ZM16.7501 17.641L16.4891 18.6063L18.5276 19.1575L18.7886 18.1922L19.0496 17.2269L17.0111 16.6757L16.7501 17.641ZM19.4345 20.6036L18.7304 19.8934L17.5935 21.0206L18.2976 21.7308L19.0016 22.4409L20.1386 21.3137L19.4345 20.6036ZM18.7886 18.1922L18.5276 19.1575C18.8695 19.25 18.9669 19.659 18.7304 19.8934L19.4345 20.6036L20.1386 21.3137C21.4818 19.982 20.863 17.7172 19.0496 17.2269L18.7886 18.1922ZM14.9638 17.4038V18.4038C15.4791 18.4038 15.9921 18.472 16.4891 18.6063L16.7501 17.641L17.0111 16.6757C16.3438 16.4952 15.6553 16.4038 14.9638 16.4038V17.4038ZM11.53 18.1144L11.9742 19.0104C12.7785 18.6116 13.666 18.4038 14.5661 18.4038V17.4038V16.4038C13.3583 16.4038 12.1668 16.6826 11.0859 17.2185L11.53 18.1144ZM22.1769 10.1923H21.1769C21.1769 11.7561 19.8959 13.0385 18.2976 13.0385V14.0385V15.0385C20.9842 15.0385 23.1769 12.8769 23.1769 10.1923H22.1769ZM18.2976 14.0385V13.0385C16.6992 13.0385 15.4182 11.7561 15.4182 10.1923H14.4182H13.4182C13.4182 12.8769 15.6109 15.0385 18.2976 15.0385V14.0385ZM14.4182 10.1923H15.4182C15.4182 8.62851 16.6992 7.34615 18.2976 7.34615V6.34615V5.34615C15.6109 5.34615 13.4182 7.50777 13.4182 10.1923H14.4182ZM18.2976 6.34615V7.34615C19.8959 7.34615 21.1769 8.62851 21.1769 10.1923H22.1769H23.1769C23.1769 7.50777 20.9842 5.34615 18.2976 5.34615V6.34615ZM14.4182 10.1923V9.19231C12.8199 9.19231 11.5389 7.90996 11.5389 6.34615H10.5389H9.53887C9.53887 9.0307 11.7315 11.1923 14.4182 11.1923V10.1923ZM10.5389 6.34615H11.5389C11.5389 4.78235 12.8199 3.5 14.4182 3.5V2.5V1.5C11.7315 1.5 9.53887 3.66161 9.53887 6.34615H10.5389ZM14.4182 2.5V3.5C16.0166 3.5 17.2976 4.78235 17.2976 6.34615H18.2976H19.2976C19.2976 3.66161 17.1049 1.5 14.4182 1.5V2.5Z" fill="white"/>
+                        </svg>
+                        Commission unique, au pourcentage sur les ventes
+                    </li>
+
+                    <li>
+                        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M4.75806 7.758C5.88323 6.63317 7.40908 6.00128 9.00006 6.00128C10.591 6.00128 12.1169 6.63317 13.2421 7.758L15.0001 9.5145L16.7581 7.758C17.3115 7.18494 17.9736 6.72784 18.7056 6.41339C19.4377 6.09894 20.225 5.93342 21.0217 5.9265C21.8183 5.91957 22.6084 6.07138 23.3458 6.37307C24.0832 6.67475 24.7531 7.12027 25.3164 7.68363C25.8798 8.24698 26.3253 8.9169 26.627 9.65427C26.9287 10.3917 27.0805 11.1817 27.0736 11.9784C27.0666 12.7751 26.9011 13.5624 26.5867 14.2944C26.2722 15.0264 25.8151 15.6885 25.2421 16.242L15.0001 26.4855L4.75806 16.242C3.63323 15.1168 3.00134 13.591 3.00134 12C3.00134 10.409 3.63323 8.88316 4.75806 7.758V7.758Z" stroke-width="2" stroke-linejoin="round" stroke="white"/>
+                        </svg>
+                        Mise en avant sur la plateforme
+                    </li>
+
+                    <li>
+                        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M6 19.5L11.25 24M5.25 19.5L20.0392 4.19428C21.6316 2.60191 24.2133 2.6019 25.8057 4.19428C27.3981 5.78665 27.3981 8.36841 25.8057 9.96078L10.5 24.75L3 27L5.25 19.5Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                        </svg>
+                        Contrôle total sur le cours : contenu, prix
+                    </li>
+
+                    <li>
+                        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M17.0954 5.39534C16.561 3.20155 13.439 3.20155 12.9046 5.39534C12.8248 5.72499 12.6683 6.03115 12.4479 6.2889C12.2274 6.54665 11.9492 6.74871 11.6359 6.87863C11.3226 7.00856 10.9831 7.06267 10.6449 7.03658C10.3067 7.01049 9.9795 6.90493 9.68983 6.72848C7.7604 5.55284 5.55252 7.76069 6.72818 9.69009C7.48758 10.936 6.81396 12.5617 5.39642 12.9062C3.20119 13.4392 3.20119 16.5625 5.39642 17.0941C5.72616 17.174 6.03238 17.3306 6.29013 17.5513C6.54789 17.7719 6.74989 18.0503 6.87969 18.3637C7.00949 18.6772 7.06343 19.0169 7.0371 19.3551C7.01077 19.6934 6.90492 20.0207 6.72818 20.3103C5.55252 22.2397 7.7604 24.4475 9.68983 23.2719C9.97945 23.0951 10.3067 22.9893 10.645 22.963C10.9832 22.9366 11.3229 22.9906 11.6364 23.1204C11.9499 23.2502 12.2283 23.4522 12.4489 23.7099C12.6695 23.9677 12.8261 24.2739 12.906 24.6036C13.439 26.7988 16.5624 26.7988 17.094 24.6036C17.1741 24.274 17.3309 23.968 17.5516 23.7105C17.7723 23.4529 18.0506 23.251 18.364 23.1213C18.6774 22.9915 19.0169 22.9375 19.3551 22.9637C19.6933 22.9898 20.0205 23.0954 20.3102 23.2719C22.2396 24.4475 24.4475 22.2397 23.2718 20.3103C23.0954 20.0206 22.9898 19.6934 22.9636 19.3552C22.9375 19.017 22.9914 18.6775 23.1212 18.3641C23.251 18.0507 23.4528 17.7724 23.7104 17.5517C23.968 17.3311 24.274 17.1743 24.6036 17.0941C26.7988 16.5611 26.7988 13.4378 24.6036 12.9062C24.2738 12.8264 23.9676 12.6697 23.7099 12.4491C23.4521 12.2285 23.2501 11.9501 23.1203 11.6366C22.9905 11.3232 22.9366 10.9835 22.9629 10.6452C22.9892 10.307 23.0951 9.9797 23.2718 9.69009C24.4475 7.76069 22.2396 5.55284 20.3102 6.72848C20.0206 6.90523 19.6933 7.01107 19.355 7.0374C19.0168 7.06373 18.6771 7.0098 18.3636 6.87999C18.0501 6.75019 17.7717 6.5482 17.5511 6.29045C17.3305 6.0327 17.1739 5.72648 17.094 5.39674L17.0954 5.39534ZM17.5 15C17.5 16.3807 16.3807 17.5 15 17.5C13.6193 17.5 12.5 16.3807 12.5 15C12.5 13.6193 13.6193 12.5 15 12.5C16.3807 12.5 17.5 13.6193 17.5 15Z" stroke-width="2" stroke="white"/>
+                        </svg>
+                        Fonctionnalités avancées : espace commentaires, possibilité de créer des QCM, exercices, vidéos, téléchargement en PDF, suivi des statistiques des ventes, gestion de codes promos, gestion de la facturation, etc.
+                    </li>
+
+                    <li>
+                        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M5.25 24.7503C5.68045 24.2682 8.57231 21.997 10.0097 20.8774C10.5332 20.4696 11.1753 20.2503 11.8389 20.2503C13.4435 20.2503 16.5355 20.2503 18.1478 20.2503C18.8192 20.2503 19.4677 20.479 20.0082 20.8771C21.8642 22.2444 23.6041 23.2632 25.5 24.7503M7.5 27H22.5C24.9853 27 27 24.9853 27 22.5V7.5C27 5.01472 24.9853 3 22.5 3H7.5C5.01472 3 3 5.01472 3 7.5V22.5C3 24.9853 5.01472 27 7.5 27ZM19.2982 11.5901C19.2982 9.30066 17.3655 7.4301 15 7.4301C12.6345 7.4301 10.7018 9.30066 10.7018 11.5901C10.7018 13.8794 12.6345 15.75 15 15.75C17.3655 15.75 19.2982 13.8794 19.2982 11.5901Z" stroke-width="2" stroke="white"/>
+                        </svg>
+                        Le professeur reste 100 % propriétaire de sa formation et conserve tous ses droits d’auteur
+                    </li>
+                </ul>
+
+            </div>
+        </section>
+
+        <section class="about">
+
+            <div class="about-content">
+
+                <h2>À propos de Klivio</h2>
+
+                <p>Chez Klivio, nous défendons des valeurs fondamentales qui définissent notre approche éducative. Nous nous engageons à assurer une rémunération équitable pour les créateurs de contenu, reconnaissant la qualité de leur travail.</p>
+                <p>Favorisant l'autonomie d'apprentissage, notre plateforme offre la flexibilité nécessaire pour explorer divers sujets. La transparence est au cœur de notre démarche, garantissant une clarté totale sur les formations que les instructeurs proposent. Ensemble, ces valeurs forment le socle d'une éducation enrichissante et équitable, guidant notre mission d'offrir des opportunités d'apprentissage de qualité.</p>
+
+            </div>
+            <img src="./images/logo.png" alt="Logo Klivio">
+        </section>
+
+        <section class="contact" id="contact">
+
+            <h2">Nous contacter</h2>
+
+            <form action="#" method="post">
+                <div class="form-group">
+                    <label for="name">Nom</label>
+                    <input type="text" id="name" name="name" placeholder="Nom" autocomplete="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Email" autocomplete="email" required>
+                </div>
+
+                <div class="form-group form-group-full">
+                    <label for="message">Votre message</label>
+                    <textarea id="message" name="message" rows="6" placeholder="Votre message" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-green">Envoyer</button>
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <a href="index.html"><img src="./images/logo.png" alt="Klivio, retour à l'accueil"></a>
+
+        <section class="mobil-column">
+
+        <nav aria-labelledby="footer-legal">
+            <h3 id="footer-legal">Mentions légales</h3>
+            <ul>
+                <li><a href="#CGU">CGU</a></li>
+                <li><a href="#CGV">CGV</a></li>
+                <li><a href="#FAQ">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <address>
+
+            <h3>Coordonnées</h3>
+            <ul>
+                <li>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M19.513 9.91294C19.513 14.9216 12 21.5999 12 21.5999C12 21.5999 4.48694 14.9216 4.48694 9.91294C4.48694 5.76361 7.85064 2.3999 12 2.3999C16.1493 2.3999 19.513 5.76361 19.513 9.91294ZM14.4003 9.60005C14.4003 10.9255 13.3258 12.0001 12.0003 12.0001C10.6748 12.0001 9.60029 10.9255 9.60029 9.60005C9.60029 8.27457 10.6748 7.20005 12.0003 7.20005C13.3258 7.20005 14.4003 8.27457 14.4003 9.60005Z" stroke-width="2" stroke="white"/>
+                    </svg>
+                    <a href="https://maps.app.goo.gl/zFskg7mDN4jo4pAp6" target="_blank" rel="noopener" aria-label="1 place République, 75003 Paris (ouvre la carte dans un nouvel onglet)">
+                        1 place République, 75003 Paris
+                    </a>
+                </li>
+
+                <li>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M20.6633 18.771C20.6633 18.771 19.5047 19.909 19.2207 20.2427C18.7582 20.7363 18.2132 20.9693 17.4988 20.9693C17.4301 20.9693 17.3568 20.9693 17.2881 20.9648C15.9279 20.8779 14.6639 20.3478 13.7159 19.8953C11.1238 18.643 8.84771 16.8652 6.95629 14.612C5.39461 12.7336 4.35044 10.9969 3.65891 9.13217C3.233 7.99415 3.07729 7.1075 3.14598 6.27113C3.19178 5.7364 3.39787 5.29308 3.77798 4.91374L5.33966 3.35526C5.56406 3.14502 5.80221 3.03076 6.03577 3.03076C6.32429 3.03076 6.55786 3.20443 6.70441 3.35069C6.70899 3.35526 6.71357 3.35983 6.71815 3.3644C6.99751 3.62491 7.26313 3.89456 7.54249 4.18249C7.68446 4.32874 7.83101 4.47499 7.97756 4.62581L9.22782 5.87351C9.71327 6.35797 9.71327 6.80586 9.22782 7.29032C9.09501 7.42286 8.96678 7.5554 8.83397 7.68337C8.44927 8.07642 8.75147 7.77483 8.35304 8.13132C8.34388 8.14046 8.33472 8.14503 8.33014 8.15417C7.93629 8.54722 8.00956 8.93113 8.092 9.19164C8.09658 9.20535 8.10116 9.21906 8.10573 9.23277C8.43089 10.0189 8.88886 10.7593 9.58498 11.6413L9.58956 11.6459C10.8536 13.1998 12.1862 14.411 13.6563 15.3387C13.8441 15.4576 14.0364 15.5536 14.2196 15.645C14.3845 15.7272 14.5402 15.8049 14.673 15.8872C14.6913 15.8963 14.7097 15.91 14.728 15.9192C14.8837 15.9969 15.0302 16.0334 15.1814 16.0334C15.5615 16.0334 15.7996 15.7958 15.8775 15.7181L16.7752 14.8222C16.9309 14.6668 17.1782 14.4795 17.4667 14.4795C17.7506 14.4795 17.9842 14.6577 18.1262 14.8131C18.1308 14.8177 18.1308 14.8177 18.1353 14.8222L20.6587 17.3405C21.1305 17.8067 20.6633 18.771 20.6633 18.771Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                    </svg>
+
+                    <a href="tel:+33102030405">01.02.03.04.05</a>
+                </li>
+
+                <li>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M4.125 6.125L12 11.1875L20.4375 6.125M5.25 18.3044C4.00736 18.3044 3 17.297 3 16.0544V7.25C3 6.00736 4.00736 5 5.25 5H18.75C19.9926 5 21 6.00736 21 7.25V16.0543C21 17.297 19.9926 18.3044 18.75 18.3044H5.25Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                    </svg>
+
+                    <a href="mailto:contact@klivio.fr" aria-label="nous contacter par telephone">contact@klivio.fr</a>
+                </li>
+
+            </ul>
+
+        </address>
+    </section>
+    
+
+        <div class="footer-actions">
+            <a href="#" class="btn btn-login">Connexion</a>
+            <a href="#" class="btn btn-signup">Inscription</a>
+        </div>
+
+        <hr class="separator">
+
+        <p class="copyright">© Klivio - 2025</p>
+
+        <div class="socials">
+
+            <p>Suivez-nous</p>
+            <!-- futurs liens réseaux sociaux -->
+            <a href="https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2F%3Flocale%3Dfr_FR" aria-label="Facebook (nouvel onglet)" target="_blank" rel="noopener noreferrer">
+                <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M30 15C30 6.7158 23.2842 0 15 0C6.7158 0 0 6.7158 0 15C0 22.0344 4.8432 27.9372 11.3766 29.5584V19.584H8.2836V15H11.3766V13.0248C11.3766 7.9194 13.6872 5.553 18.6996 5.553C19.65 5.553 21.2898 5.7396 21.9606 5.9256V10.0806C21.6066 10.0434 20.9916 10.0248 20.2278 10.0248C17.7684 10.0248 16.818 10.9566 16.818 13.3788V15H21.7176L20.8758 19.584H16.818V29.8902C24.2454 28.9932 30.0006 22.6692 30.0006 15H30Z" fill="white"/>
+                    <path d="M20.8752 19.5842L21.717 15.0002H16.8174V13.379C16.8174 10.9568 17.7678 10.025 20.2272 10.025C20.991 10.025 21.606 10.0436 21.96 10.0808V5.92582C21.2892 5.73922 19.6494 5.55322 18.699 5.55322C13.6866 5.55322 11.376 7.91962 11.376 13.025V15.0002H8.28296V19.5842H11.376V29.5586C12.5364 29.8466 13.7502 30.0002 14.9994 30.0002C15.6144 30.0002 16.221 29.9624 16.8168 29.8904V19.5842H20.8746H20.8752Z" fill="#152237"/>
+                </svg>
+            </a>
+
+            <a href="https://x.com/" aria-label="X (nouvel onglet)" target="_blank" rel="noopener noreferrer">
+                <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M22.9079 2.37988H27.1247L17.9121 12.9092L28.75 27.2373H20.264L13.6175 18.5474L6.01243 27.2373H1.79304L11.6468 15.975L1.25 2.37988H9.95139L15.9592 10.3228L22.9079 2.37988ZM21.4279 24.7134H23.7645L8.68174 4.7713H6.17433L21.4279 24.7134Z" fill="white"/>
+                </svg>
+            </a>
+
+            <a href="https://www.instagram.com/" aria-label="Instagram (nouvel onglet)" target="_blank" rel="noopener noreferrer">
+                <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <g clip-path="url(#clip0_6_272)">
+                        <path d="M15 2.70117C19.0078 2.70117 19.4824 2.71875 21.0586 2.78906C22.5234 2.85352 23.3145 3.09961 23.8418 3.30469C24.5391 3.57422 25.043 3.90234 25.5645 4.42383C26.0918 4.95117 26.4141 5.44922 26.6836 6.14648C26.8887 6.67383 27.1348 7.4707 27.1992 8.92969C27.2695 10.5117 27.2871 10.9863 27.2871 14.9883C27.2871 18.9961 27.2695 19.4707 27.1992 21.0469C27.1348 22.5117 26.8887 23.3027 26.6836 23.8301C26.4141 24.5273 26.0859 25.0313 25.5645 25.5527C25.0371 26.0801 24.5391 26.4023 23.8418 26.6719C23.3145 26.877 22.5176 27.123 21.0586 27.1875C19.4766 27.2578 19.002 27.2754 15 27.2754C10.9922 27.2754 10.5176 27.2578 8.94141 27.1875C7.47656 27.123 6.68555 26.877 6.1582 26.6719C5.46094 26.4023 4.95703 26.0742 4.43555 25.5527C3.9082 25.0254 3.58594 24.5273 3.31641 23.8301C3.11133 23.3027 2.86523 22.5059 2.80078 21.0469C2.73047 19.4648 2.71289 18.9902 2.71289 14.9883C2.71289 10.9805 2.73047 10.5059 2.80078 8.92969C2.86523 7.46484 3.11133 6.67383 3.31641 6.14648C3.58594 5.44922 3.91406 4.94531 4.43555 4.42383C4.96289 3.89648 5.46094 3.57422 6.1582 3.30469C6.68555 3.09961 7.48242 2.85352 8.94141 2.78906C10.5176 2.71875 10.9922 2.70117 15 2.70117ZM15 0C10.9277 0 10.418 0.0175781 8.81836 0.0878906C7.22461 0.158203 6.12891 0.416016 5.17969 0.785156C4.18945 1.17187 3.35156 1.68164 2.51953 2.51953C1.68164 3.35156 1.17188 4.18945 0.785156 5.17383C0.416016 6.12891 0.158203 7.21875 0.0878906 8.8125C0.0175781 10.418 0 10.9277 0 15C0 19.0723 0.0175781 19.582 0.0878906 21.1816C0.158203 22.7754 0.416016 23.8711 0.785156 24.8203C1.17188 25.8105 1.68164 26.6484 2.51953 27.4805C3.35156 28.3125 4.18945 28.8281 5.17383 29.209C6.12891 29.5781 7.21875 29.8359 8.8125 29.9062C10.4121 29.9766 10.9219 29.9941 14.9941 29.9941C19.0664 29.9941 19.5762 29.9766 21.1758 29.9062C22.7695 29.8359 23.8652 29.5781 24.8145 29.209C25.7988 28.8281 26.6367 28.3125 27.4688 27.4805C28.3008 26.6484 28.8164 25.8105 29.1973 24.8262C29.5664 23.8711 29.8242 22.7813 29.8945 21.1875C29.9648 19.5879 29.9824 19.0781 29.9824 15.0059C29.9824 10.9336 29.9648 10.4238 29.8945 8.82422C29.8242 7.23047 29.5664 6.13477 29.1973 5.18555C28.8281 4.18945 28.3184 3.35156 27.4805 2.51953C26.6484 1.6875 25.8105 1.17188 24.8262 0.791016C23.8711 0.421875 22.7813 0.164062 21.1875 0.09375C19.582 0.0175781 19.0723 0 15 0Z" fill="white"/>
+                        <path d="M15 7.29492C10.7461 7.29492 7.29492 10.7461 7.29492 15C7.29492 19.2539 10.7461 22.7051 15 22.7051C19.2539 22.7051 22.7051 19.2539 22.7051 15C22.7051 10.7461 19.2539 7.29492 15 7.29492ZM15 19.998C12.2402 19.998 10.002 17.7598 10.002 15C10.002 12.2402 12.2402 10.002 15 10.002C17.7598 10.002 19.998 12.2402 19.998 15C19.998 17.7598 17.7598 19.998 15 19.998Z" fill="white"/>
+                        <path d="M24.8086 6.99024C24.8086 7.98633 24 8.78907 23.0098 8.78907C22.0137 8.78907 21.2109 7.98047 21.2109 6.99024C21.2109 5.99414 22.0195 5.19141 23.0098 5.19141C24 5.19141 24.8086 6 24.8086 6.99024Z" fill="white"/>
+                    </g>
+                    <defs>
+                        <clipPath id="clip0_6_272">
+                            <rect width="30" height="30" fill="white"/>
+                        </clipPath>
+                    </defs>
+                </svg>
+            </a>
+
+            <a href="https://fr.linkedin.com/" aria-label="LinkedIn (nouvel onglet)" target="_blank" rel="noopener noreferrer">
+                <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M27.7854 0H2.21458C1.62724 0 1.06395 0.233322 0.648637 0.648637C0.233322 1.06395 0 1.62724 0 2.21458V27.7854C0 28.3728 0.233322 28.9361 0.648637 29.3514C1.06395 29.7667 1.62724 30 2.21458 30H27.7854C28.3728 30 28.9361 29.7667 29.3514 29.3514C29.7667 28.9361 30 28.3728 30 27.7854V2.21458C30 1.62724 29.7667 1.06395 29.3514 0.648637C28.9361 0.233322 28.3728 0 27.7854 0ZM8.94167 25.5562H4.43125V11.2292H8.94167V25.5562ZM6.68333 9.24375C6.17171 9.24087 5.67239 9.08649 5.24842 8.80011C4.82444 8.51372 4.4948 8.10816 4.3011 7.63461C4.10739 7.16106 4.05831 6.64074 4.16004 6.13932C4.26177 5.6379 4.50975 5.17785 4.87269 4.81723C5.23564 4.45661 5.69727 4.21158 6.19933 4.11308C6.7014 4.01457 7.22139 4.06699 7.69369 4.26373C8.16599 4.46047 8.56942 4.79271 8.85308 5.21852C9.13674 5.64432 9.2879 6.14461 9.2875 6.65625C9.29233 6.99879 9.22814 7.3388 9.09877 7.65601C8.96939 7.97321 8.77748 8.26113 8.53446 8.50258C8.29145 8.74404 8.00231 8.9341 7.68428 9.06144C7.36625 9.18877 7.02584 9.25078 6.68333 9.24375ZM25.5667 25.5688H21.0583V17.7417C21.0583 15.4333 20.0771 14.7208 18.8104 14.7208C17.4729 14.7208 16.1604 15.7292 16.1604 17.8V25.5688H11.65V11.2396H15.9875V13.225H16.0458C16.4813 12.3438 18.0063 10.8375 20.3333 10.8375C22.85 10.8375 25.5688 12.3313 25.5688 16.7063L25.5667 25.5688Z" fill="white"/>
+                </svg>
+            </a>
+
+        </div>
+    </footer>
+</body>
+</html>
