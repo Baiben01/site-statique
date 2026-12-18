@@ -1,4 +1,4 @@
-*{
+* {
     box-sizing: border-box;
 }
 
@@ -10,12 +10,17 @@
     --side: 6%;
 }
 
+/* ---------- Base ---------- */
 body {
     margin: 0;
-    font-family: "Montserrat", Arial, sans-serif;
-    font-size: 16px;
+    font: 16px "Montserrat", Arial, sans-serif;
     color: var(--navy);
-    background-color: var(--white);
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
 }
 
 img {
@@ -23,7 +28,7 @@ img {
     max-width: 100%;
 }
 
-h1, h2, h3, p, ul, address {
+h1, h2, h3, p, ul, hr {
     margin: 0;
 }
 
@@ -41,26 +46,29 @@ a {
     text-decoration: none;
 }
 
-/* ---------- Accessibilité ---------- */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-.menu-toggle:focus-visible + .burger-btn {
+/* Texte visible uniquement par les lecteurs d'écran */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ---------- Accessibilité : contour au clavier ---------- */
+:focus-visible,
+.menu-toggle:focus-visible ~ .burger-btn {
     outline: 3px solid var(--navy);
     outline-offset: 3px;
 }
 
 /* Contour clair sur les fonds sombres */
-.site-header a:focus-visible,
-.site-header button:focus-visible,
-.site-header input:focus-visible,
-.site-header .menu-toggle:focus-visible + .burger-btn,
-.skip-link:focus-visible,
-.courses-recent a:focus-visible,
-.courses-recent button:focus-visible,
-.site-footer a:focus-visible,
-.site-footer button:focus-visible {
+.site-header :focus-visible,
+.menu-toggle:focus-visible ~ .burger-btn,
+.courses-recent :focus-visible,
+.site-footer :focus-visible,
+.skip-link:focus-visible {
     outline-color: var(--neutral);
 }
 
@@ -73,13 +81,13 @@ textarea:focus-visible,
     padding: 12px 20px;
     border-radius: 4px;
     background-color: var(--white);
-    color: var(--navy);
     font-weight: 600;
 }
 
 .skip-link:focus {
     top: 16px;
 }
+
 /* ---------- Boutons ---------- */
 .btn {
     display: inline-block;
@@ -87,7 +95,6 @@ textarea:focus-visible,
     padding: 11px 0;
     border: none;
     border-radius: 4px;
-    font-family: inherit;
     font-size: 15px;
     font-weight: 500;
     line-height: 18px;
@@ -97,11 +104,6 @@ textarea:focus-visible,
 
 .btn:hover {
     opacity: 0.85;
-}
-.nav-from a:hover,
-.drawer-nav a:hover,
-.site-footer li a:hover {
-    color: var(--green);
 }
 
 .btn-login,
@@ -130,12 +132,19 @@ textarea:focus-visible,
     color: var(--navy);
 }
 
+.nav-from a:hover,
+.drawer-nav a:hover,
+.site-footer li a:hover {
+    color: var(--green);
+}
+
 /* ---------- Header ---------- */
 .site-header {
     display: flex;
     align-items: center;
     padding: 20px var(--side);
     background-color: var(--navy);
+    color: var(--white);
 }
 
 .logo {
@@ -144,7 +153,6 @@ textarea:focus-visible,
 
 .logo img {
     width: 85px;
-    height: auto;
 }
 
 .nav-from {
@@ -153,14 +161,14 @@ textarea:focus-visible,
 }
 
 .nav-from a {
-    color: var(--white);
     font-size: 15px;
     font-weight: 500;
     white-space: nowrap;
 }
+
 search {
     display: block;
-    width: 32%;
+    width: 33%;
 }
 
 .search-form {
@@ -176,7 +184,6 @@ search {
     border-radius: 4px;
     background-color: var(--navy);
     color: var(--white);
-    font-family: inherit;
     font-size: 15px;
     line-height: 18px;
 }
@@ -193,19 +200,16 @@ search {
     padding: 0;
     border: none;
     background: none;
+    color: var(--white);
+    font-size: 19px;
     cursor: pointer;
-}
-
-.search-form button svg {
-    width: 19px;
-    height: auto;
 }
 
 .header-actions {
     display: flex;
     justify-content: flex-end;
     gap: 19px;
-    width: 33.9%;
+    width: 33%;
 }
 
 /* ---------- Menu burger et tiroir (100 % CSS) ---------- */
@@ -226,7 +230,7 @@ search {
     cursor: pointer;
 }
 
-.burger-btn span {
+.burger-btn span:not(.sr-only) {
     display: block;
     width: 24px;
     height: 2px;
@@ -241,7 +245,7 @@ search {
     background-color: rgba(0, 0, 0, 0.5);
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.25s ease-out, visibility 0.25s ease-out;
+    transition: opacity 0.25s, visibility 0.25s;
 }
 
 .mobile-drawer {
@@ -259,7 +263,7 @@ search {
     background-color: var(--navy);
     color: var(--white);
     transform: translateX(100%);
-    transition: transform 0.25s ease-out;
+    transition: transform 0.25s;
 }
 
 .menu-toggle:checked ~ .mobile-backdrop {
@@ -279,20 +283,20 @@ search {
     cursor: pointer;
 }
 
-.drawer-nav {
+.drawer-nav,
+.drawer-actions,
+.footer-actions {
     display: flex;
     flex-direction: column;
-    gap: 16px;
 }
 
-.drawer-nav a {
+.drawer-nav {
+    gap: 16px;
     font-weight: 500;
 }
 
 .drawer-actions,
 .footer-actions {
-    display: flex;
-    flex-direction: column;
     gap: 12px;
 }
 
@@ -310,12 +314,16 @@ search {
         url("./images/bg-header.png") center / cover no-repeat;
 }
 
+.hero h1,
+.hero p {
+    text-transform: uppercase;
+}
+
 .hero h1 {
     margin-bottom: 9px;
     font-size: 47px;
     font-weight: 800;
     line-height: 56px;
-    text-transform: uppercase;
 }
 
 .hero p {
@@ -323,7 +331,6 @@ search {
     font-size: 20px;
     font-weight: 500;
     line-height: 24px;
-    text-transform: uppercase;
 }
 
 /* ---------- Formations (populaires + récentes) ---------- */
@@ -334,7 +341,6 @@ search {
 .courses h2 {
     margin-bottom: 48px;
     font-size: 35px;
-    font-weight: 700;
     line-height: 43px;
 }
 
@@ -346,7 +352,7 @@ search {
 .card {
     display: flex;
     flex-direction: column;
-    width: 20.55%;
+    width: 20%;
 }
 
 .card img {
@@ -359,7 +365,8 @@ search {
 .card-price {
     position: relative;
     align-self: flex-end;
-    margin: -16px 11px 0 0;
+    margin-top: -16px;
+    margin-right: 11px;
     padding: 6px 10px;
     border-radius: 999px;
     background-color: var(--navy);
@@ -377,35 +384,36 @@ search {
 }
 
 .card h3 {
-    margin: 10px 0 0 14px;
-    font-size: 23.4px;
-    font-weight: 700;
+    margin-top: 10px;
+    margin-left: 14px;
+    font-size: 24px;
     line-height: 28px;
     white-space: nowrap;
 }
 
 .card-author {
-    margin: 8px 0 0 14px;
+    margin-top: 8px;
+    margin-left: 14px;
     line-height: 20px;
     white-space: nowrap;
 }
-.rating {
-    width: 117px;
-    height: 20px;
-}
-.card .rating {
-    margin: 8px 0 0 14px;
-}
 
 .card-description {
-    margin: 10px 0 0 14px;
+    margin-top: 10px;
+    margin-left: 14px;
     line-height: 18px;
 }
 
-.courses > .btn {
+.card .rating {
+    margin-top: 8px;
+    margin-left: 14px;
+}
+
+.courses .btn {
     display: block;
     width: fit-content;
-    margin: 43px auto 0;
+    margin-top: 43px;
+    margin-inline: auto;
     padding: 11px 27px;
 }
 
@@ -419,9 +427,21 @@ search {
     color: var(--navy);
 }
 
+/* Étoiles de notation */
+.rating {
+    display: flex;
+    gap: 3px;
+    color: #FFC700;
+    font-size: 20px;
+}
+
+.star-off {
+    opacity: 0.3;
+}
+
 /* ---------- Avis ---------- */
 .reviews {
-    padding: 51px 9.1% 131px;
+    padding: 51px 9% 131px;
 }
 
 .reviews h2 {
@@ -437,7 +457,7 @@ search {
     width: 50%;
 }
 
-.review + .review {
+.review:last-child {
     padding-left: 32px;
 }
 
@@ -451,7 +471,6 @@ search {
 .review h3 {
     margin-top: 5px;
     font-size: 24px;
-    font-weight: 700;
     line-height: 28px;
 }
 
@@ -473,10 +492,21 @@ search {
     background-color: var(--neutral);
 }
 
-.advantages > * {
+.advantages-content,
+.advantages img {
     width: 50%;
 }
 
+.advantages img {
+    aspect-ratio: 727 / 472;
+    object-fit: cover;
+}
+
+.advantages-content h2 {
+    margin-bottom: 48px;
+}
+
+/* Titres en grand : avantages, à propos, avis, contact */
 .advantages h2,
 .about h2,
 .reviews h2,
@@ -485,15 +515,6 @@ search {
     font-weight: 800;
     line-height: 49px;
     text-transform: uppercase;
-}
-
-.advantages-content h2 {
-    margin-bottom: 48px;
-}
-
-.advantages > img {
-    aspect-ratio: 727 / 472;
-    object-fit: cover;
 }
 
 .icon-list li {
@@ -509,36 +530,47 @@ search {
     margin-bottom: 0;
 }
 
-.icon-list svg {
+.icon-list i {
     flex-shrink: 0;
     width: 30px;
-    height: 30px;
-    margin: -1px 0;
+    text-align: center;
+    line-height: inherit;
+}
+
+.advantages .icon-list i {
+    color: var(--green);
+}
+
+.icon-arrow {
+    transform: rotate(-45deg);
 }
 
 /* ---------- Créez vos formations (image à gauche, fond vert) ---------- */
-.authors {
-    align-items: center;
+.makeForm {
     gap: 80px;
     padding: 70px var(--side) 78px;
     background-color: var(--green);
 }
 
-.authors > img {
+.makeForm img {
     flex-shrink: 0;
-    width: 49.2%;
+    width: 50%;
     aspect-ratio: 729 / 487;
 }
 
-.authors > .authors-content {
+.makeForm-content {
     flex-grow: 1;
     width: auto;
 }
 
-.authors h2 {
+.makeForm h2 {
     max-width: 560px;
     margin-bottom: 33px;
     line-height: 54px;
+}
+
+.makeForm .icon-list i {
+    color: var(--white);
 }
 
 /* ---------- À propos ---------- */
@@ -562,11 +594,11 @@ search {
     line-height: 28px;
 }
 
-.about-content p + p {
+.about-content p:last-child {
     margin-top: 18px;
 }
 
-.about > img {
+.about img {
     width: 25%;
     margin: auto;
     object-fit: contain;
@@ -582,12 +614,12 @@ search {
 }
 
 /* Trait sous le titre */
-.contact h2::after {
-    content: "";
-    display: block;
+.contact-line {
     width: 350px;
     height: 1px;
-    margin: 33px auto 0;
+    margin-top: 33px;
+    margin-inline: auto;
+    border: none;
     background-color: #ACB1B8;
 }
 
@@ -607,16 +639,6 @@ search {
     width: 100%;
 }
 
-/* Labels masqués visuellement, lus par les lecteurs d'écran */
-.contact label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-}
-
 .contact input,
 .contact textarea {
     display: block;
@@ -625,7 +647,6 @@ search {
     border: none;
     background-color: var(--navy);
     color: var(--white);
-    font-family: inherit;
     font-size: 15px;
 }
 
@@ -645,8 +666,7 @@ search {
     flex-wrap: wrap;
     align-items: flex-start;
     padding: 91px var(--side) 128px;
-    border-style: solid;
-    border-width: 18px 0 0;
+    border-top: 18px solid;
     border-image: linear-gradient(90deg, #44DD8A, #18A0FB) 1;
     background-color: var(--navy);
     color: var(--white);
@@ -654,8 +674,8 @@ search {
     line-height: 24px;
 }
 
-.site-footer > a:first-child {
-    width: 16%;
+.footer-logo {
+    width: 17%;
     margin-right: 20%;
 }
 
@@ -665,12 +685,18 @@ search {
 }
 
 .site-footer nav,
-.site-footer address {
+.footer-contact {
     margin-top: 10px;
 }
 
 .site-footer nav {
     margin-right: 66px;
+}
+
+.site-footer h3 {
+    margin-bottom: 16px;
+    font-size: 15px;
+    font-weight: 700;
 }
 
 .site-footer address ul {
@@ -683,26 +709,23 @@ search {
     gap: 24px;
 }
 
-.site-footer address svg {
+.site-footer address i {
     flex-shrink: 0;
     width: 20px;
-    height: 24px;
-}
-
-.site-footer h3 {
-    margin-bottom: 16px;
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 20px;
+    text-align: center;
+    line-height: inherit;
 }
 
 .footer-actions {
-    margin: 11px 0 0 auto;
+    margin-top: 11px;
+    margin-left: auto;
 }
 
 .separator {
     width: 100%;
     height: 2px;
-    margin: 37px 0 0;
+    margin-top: 37px;
     border: none;
     background-color: var(--green);
 }
@@ -715,7 +738,8 @@ search {
     display: flex;
     align-items: center;
     gap: 21px;
-    margin: 38px 0 0 auto;
+    margin-top: 38px;
+    margin-left: auto;
 }
 
 .socials p {
@@ -724,11 +748,7 @@ search {
 
 .socials a {
     display: flex;
-}
-
-.socials svg {
-    width: 30px;
-    height: 30px;
+    font-size: 30px;
 }
 
 .socials a:hover {
@@ -739,11 +759,6 @@ search {
    Responsive
    ========================================================================== */
 @media (max-width: 1300px) {
-    .card h3,
-    .card-author {
-        white-space: normal;
-    }
-
     .logo {
         margin-right: 100px;
     }
@@ -752,12 +767,17 @@ search {
         margin-right: 90px;
     }
 
+    .card h3,
+    .card-author {
+        white-space: normal;
+    }
+
     .about-content {
         padding-top: 90px;
         padding-bottom: 90px;
     }
 
-    .site-footer > a:first-child {
+    .footer-logo {
         margin-right: 8%;
     }
 
@@ -793,21 +813,27 @@ search {
     }
 }
 
-@media (max-width: 1000px) {
-    .logo {
+@media (max-width: 1024px) {
+    .logo,
+    .nav-from {
         margin-right: 30px;
     }
 
-    .nav-from {
-        margin-right: 30px;
+    .advantages {
+        align-items: center;
+    }
+
+    .makeForm {
+        align-items: flex-start;
     }
 }
 
 /* Tablette et mobile */
 @media (max-width: 900px) {
-    :root{
+    :root {
         --side: 24px;
     }
+
     h2 {
         text-align: center;
     }
@@ -816,7 +842,7 @@ search {
         display: none;
     }
 
-    /* logo + burger */
+    /* Header : logo + burger */
     .site-header {
         justify-content: space-between;
         padding: 16px var(--side);
@@ -861,7 +887,7 @@ search {
         max-width: 100%;
     }
 
-    .courses > .btn {
+    .courses .btn {
         margin-top: 36px;
     }
 
@@ -887,7 +913,7 @@ search {
         text-align: center;
     }
 
-    .review + .review {
+    .review:last-child {
         padding-left: 0;
     }
 
@@ -898,46 +924,43 @@ search {
 
     /* Avantages et auteurs */
     .advantages,
-    .authors {
+    .makeForm {
         flex-direction: column;
         align-items: stretch;
         gap: 32px;
         padding: 48px var(--side);
     }
 
-    .advantages > *,
-    .authors > img {
+    .advantages-content,
+    .advantages img {
         width: 100%;
     }
 
-    .advantages-content h2,
-    .authors h2 {
-        max-width: none;
+    .advantages-content h2 {
         margin-bottom: 24px;
     }
-    .authors {
+
+    .makeForm {
         gap: 24px;
     }
 
-    .authors-content {
+    .makeForm-content {
         display: contents;
     }
 
-    .authors h2 {
+    .makeForm h2 {
         order: 1;
+        max-width: none;
         margin-bottom: 0;
-        text-align: center;
     }
 
-    .authors > img {
+    .makeForm img {
         order: 2;
-        width: 100%;
     }
 
-    .authors .icon-list {
+    .makeForm .icon-list {
         order: 3;
     }
-
 
     .icon-list li {
         gap: 16px;
@@ -946,9 +969,9 @@ search {
         line-height: 24px;
     }
 
-    .icon-list svg {
+    .icon-list i {
         width: 26px;
-        height: 26px;
+        font-size: 20px;
     }
 
     /* À propos */
@@ -970,9 +993,10 @@ search {
         line-height: 24px;
     }
 
-    .about > img {
+    .about img {
         width: 220px;
-        margin: 146px auto;
+        margin-block: 146px;
+        margin-inline: auto;
     }
 
     /* Contact */
@@ -980,7 +1004,7 @@ search {
         padding: 48px var(--side);
     }
 
-    .contact h2::after {
+    .contact-line {
         width: 200px;
         margin-top: 20px;
     }
@@ -1008,7 +1032,7 @@ search {
         border-top-width: 16px;
     }
 
-    .site-footer > a:first-child {
+    .footer-logo {
         width: 220px;
         margin-right: 0;
     }
@@ -1022,12 +1046,8 @@ search {
     }
 
     .mobil-column nav,
-    .mobil-column address {
+    .mobil-column .footer-contact {
         margin: 0;
-    }
-
-    .mobil-column nav,
-    .mobil-column h3 {
         text-align: center;
     }
 
